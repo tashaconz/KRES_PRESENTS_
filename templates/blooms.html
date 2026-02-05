@@ -1,0 +1,348 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRES PRESENTS - Our Bestsellers</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        /* --- BACKGROUND --- */
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                        url("{% static 'images/background-flowers.jpg' %}"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes electricGlow {
+            0% { box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2); }
+            50% { box-shadow: 0 5px 25px rgba(0, 191, 255, 0.7), 0 0 40px rgba(0, 0, 255, 0.5); }
+            100% { box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2); }
+        }
+
+        @keyframes wiggleAttention {
+            0%, 94%, 100% { transform: scale(1) rotate(0deg); }
+            95% { transform: scale(1.08) rotate(3deg); }
+            96% { transform: scale(1.08) rotate(-3deg); }
+            97% { transform: scale(1.08) rotate(3deg); }
+            98% { transform: scale(1.08) rotate(-3deg); }
+            99% { transform: scale(1.08) rotate(0deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 15px; 
+            left: 50% !important;
+            transform: translateX(-50%) !important; 
+            width: 97%; 
+            max-width: 1500px; 
+            z-index: 1000;
+            background: rgba(103, 133, 182, 0.7); 
+            backdrop-filter: blur(12px);
+            padding: 0.3rem 3.5rem; 
+            display: flex; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 10px; 
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .nav-container { 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .logo-img-container {
+            width: 50px; height: 50px; 
+            background-color: white;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; overflow: hidden; border: 2px solid white;
+        }
+        .logo-img { width: 118%; height: 118%; object-fit: cover; }
+        .logo-text { color: white; font-family: "Times New Roman", serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .nav-menu { display: flex; list-style: none; gap: 0.3rem; align-items: center; }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9); 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            padding: 8px 20px; 
+            border-radius: 30px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-link:hover { 
+            background: rgba(255, 255, 255, 0.2); 
+            color: #ffffff;
+            transform: translateY(-5px) scale(1.1); 
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); 
+        }
+
+        .nav-link.active { 
+            background: rgba(255, 255, 255, 0.25); 
+            color: white;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .products-section {
+            margin-top: 130px; 
+            padding: 50px 20px; 
+            text-align: center;
+        }
+
+        .products-section h2 {
+            color: white; 
+            font-size: 4rem; 
+            font-weight: 800;
+            margin-bottom: 20px; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .products-description {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+        }
+
+        .products-container {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(90deg, #ffbb33, #ffa500, #ffbb33, #ffa500);
+            background-size: 1000px 100%;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            z-index: 10;
+            animation: shimmer 3s infinite linear;
+            box-shadow: 0 4px 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.15) rotate(2deg);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .product-title {
+            padding: 20px;
+            font-size: 1.1rem;
+            color: #333;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shop-now-btn {
+            width: auto;
+            margin: 0 auto 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: electricGlow 3s infinite ease-in-out, wiggleAttention 10s infinite;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            filter: brightness(1.2);
+            animation: electricGlow 1s infinite ease-in-out;
+        }
+
+        .shop-now-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        #backToTop {
+            position: fixed; 
+            bottom: 30px; 
+            right: 100px; 
+            width: 50px; 
+            height: 50px;
+            background: #ffffff; 
+            color: #879ec0; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: 0.4s;
+            cursor: pointer;
+            z-index: 998;
+        }
+
+        #backToTop.show { 
+            opacity: 1; 
+            visibility: visible; 
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'dashboard' %}" class="logo">
+                <div class="logo-img-container">
+                    <img src="{% static 'images/logo.png' %}" class="logo-img" alt="Logo">
+                </div>
+                <span class="logo-text">KRES PRESENTS</span>
+            </a>
+           
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="{% url 'dashboard' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    <li><a href="{% url 'blooms' %}" class="nav-link">Blooms</a></li>
+                    <li><a href="{% url 'shop' %}" class="nav-link">Shop</a></li>
+                    <li><a href="{% url 'contact' %}" class="nav-link">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="products-section">
+        <h2>Our Bestsellers</h2>
+        <p class="products-description">Explore our signature bouquet collections,<br>each one carefully crafted to add color and happiness to your everyday moments.</p>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="price-badge">₱ 2500.00</div>
+                <div class="product-image-wrapper">
+                    <img src="{% static 'images/product1.jpg' %}" class="product-image">
+                </div>
+                <h3 class="product-title">Bright Thumbelina Bouquet</h3>
+                <button class="shop-now-btn">View Details</button>
+            </div>
+
+            <div class="product-card">
+                <div class="price-badge">₱ 1500.00</div>
+                <div class="product-image-wrapper">
+                    <img src="{% static 'images/product2.jpg' %}" class="product-image">
+                </div>
+                <h3 class="product-title">Pink Paper Roses & Carnations</h3>
+                <button class="shop-now-btn">View Details</button>
+            </div>
+
+            <div class="product-card">
+                <div class="price-badge">₱ 2300.00</div>
+                <div class="product-image-wrapper">
+                    <img src="{% static 'images/product3.jpg' %}" class="product-image">
+                </div>
+                <h3 class="product-title">Bright Mixed Bouquet</h3>
+                <button class="shop-now-btn">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="backToTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function() {
+                    window.location.href = '{% url "cart" %}';
+                });
+            }
+        });
+
+        const btn = document.getElementById('backToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        };
+        function scrollToTop() { window.scrollTo({top: 0, behavior: 'smooth'}); }
+    </script>
+</body>
+</html>

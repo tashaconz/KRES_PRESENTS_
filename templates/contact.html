@@ -1,0 +1,709 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRES PRESENTS - Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                        url("{% static 'images/background-flowers.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 15px;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 97%;
+            max-width: 1500px;
+            z-index: 1000;
+            background: rgba(103, 133, 182, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 0.3rem 3.5rem;
+            display: flex;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+
+        .nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .logo-img-container {
+            width: 50px; height: 50px;
+            background-color: white;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; overflow: hidden; border: 2px solid white;
+        }
+        .logo-img { width: 118%; height: 118%; object-fit: cover; }
+        .logo-text { color: white; font-family: "Times New Roman", serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
+
+
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .nav-menu { display: flex; list-style: none; gap: 0.3rem; align-items: center; }
+       
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: inline-block;
+        }
+
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+       
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* --- FLORAL BACKGROUND --- */
+        .floral-bg {
+            position: fixed;
+            opacity: 0.08;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floral-bg.left {
+            left: -100px;
+            top: 100px;
+            width: 400px;
+            height: 400px;
+            background: url("{% static 'images/background-flowers.jpg' %}");
+            background-size: cover;
+        }
+
+        .floral-bg.right {
+            right: -50px;
+            top: 400px;
+            width: 300px;
+            height: 300px;
+            background: url("{% static 'images/background-flowers.jpg' %}");
+            background-size: cover;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            padding: 100px 3rem 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 80px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* --- FORM SECTION --- */
+        .form-section {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-section .section-title {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .form-section form {
+            display: none;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+
+        .contact-info-item .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item h4 {
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+
+        .contact-info-item p {
+            font-size: 0.85rem;
+            color: #777;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: white;
+            border-color: #00d2ff;
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.1);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+        }
+
+        /* --- INFO SECTION --- */
+        .info-section {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-section .section-title {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .social-subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .social-btn.facebook {
+            background: #1877F2;
+        }
+
+        .social-btn.facebook:hover {
+            background: #165dce;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(24, 119, 242, 0.3);
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+        }
+
+        .social-btn.instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245, 133, 41, 0.4);
+        }
+
+        .social-btn.tiktok {
+            background: #000000;
+        }
+
+        .social-btn.tiktok:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-cards {
+            display: none;
+        }
+
+        .icon-circle svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            padding: 0;
+            border-radius: 0;
+            margin: 0;
+            text-align: center;
+            display: none;
+        }
+
+        .section-header h2 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .info-section .section-title {
+            font-size: 2rem;
+            color: #4a7ba8;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .info-content {
+            display: none;
+        }
+
+        .icon-circle svg {
+            display: none;
+        }
+
+        .icon-circle {
+            display: none;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1200px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 1.5rem;
+            }
+
+            .logo-text {
+                font-size: 0.95rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .content-wrapper {
+                padding: 80px 1.5rem 60px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .form-section,
+            .info-section {
+                padding: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-img-container">
+                    <img src="{% static 'images/logo.png' %}" class="logo-img" alt="Logo">
+                </div>
+                <span class="logo-text">KRES PRESENTS</span>
+            </a>
+
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="{% url 'dashboard' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    <li><a href="{% url 'blooms' %}" class="nav-link">Blooms</a></li>
+                    <li><a href="{% url 'shop' %}" class="nav-link">Shop</a></li>
+                    <li><a href="{% url 'contact' %}" class="nav-link active">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <h1 class="page-title">Start Your Floral Journey</h1>
+        <p class="page-subtitle">Looking for blooms that brighten everything?<br>Let's craft something beautiful for you.</p>
+
+        <div class="contact-container">
+            <!-- Get In Touch Section -->
+            <div class="form-section">
+                <h2 class="section-title">Get In Touch</h2>
+
+                <div class="contact-info-grid">
+                    <div class="contact-info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Mother of Perpetual Help Ave, Patag,<br>Cagayan De Oro City, 9000 Misamis Oriental</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+63 997 068 2324</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>@krespresents&coffee@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon - Sat: 10:00 AM - 7:00 PM,<br>Sun: 10:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a Service</option>
+                                <option value="bouquet">Custom Bouquets</option>
+                                <option value="delivery">Delivery Service</option>
+                                <option value="event">Event Arrangements</option>
+                                <option value="wedding">Wedding Flowers</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell Us About Your Floral Needs..." required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Connect With Us Section -->
+            <div class="info-section">
+                <h2 class="section-title">Connect With Us</h2>
+                <p class="social-subtitle">Follow us on social media for daily blooms and updates!</p>
+
+                <div class="social-buttons">
+                    <a href="https://facebook.com/krespresents" target="_blank" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i> @KRES on Facebook
+                    </a>
+                    <a href="https://instagram.com/kres.co" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i> @Kres Co. on Instagram
+                    </a>
+                    <a href="https://tiktok.com/@krescompany" target="_blank" class="social-btn tiktok">
+                        <i class="fab fa-tiktok"></i> @Kres Co. on TikTok
+                    </a>
+                </div>
+
+                <div class="info-cards" style="display: none;">
+                    <div class="info-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Address</h3>
+                            <p>Mother of Perpetual Help Ave, Patag,<br>Cagayan De Oro City, 9000</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 16.92v3c0 .56-.44 1.06-1.06 1.08C9.5 22 1 13.5 1 2.06C1 1.44 1.44 1 2 1h3c.56 0 1.07.44 1.1 1.01.09 1.06.28 2.12.53 3.15.15.6 0 1.2-.39 1.58l-2.01 2.01c1.26 2.54 3.42 4.7 5.96 5.96l2.01-2.01c.39-.39.99-.54 1.58-.39 1.03.25 2.09.44 3.15.53.56.03 1 .54 1 1.1v2.88Z"></path>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Phone</h3>
+                            <p>+63 997 068 2324</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p>krespresents.coffee@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h3>Hours</h3>
+                            <p>Mon - Sat: 10:00 AM - 7:00 PM<br>Sun: 10:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.694641999556!2d124.62969492346895!3d8.470556491654977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff20a09d6b6989%3A0x3c3a0e5e5f5f5f5f!2sMother%20of%20Perpetual%20Help%20Ave%2C%20Patag%2C%20Cagayan%20de%20Oro!5e0!3m2!1sen!2sph!4v1640000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cart icon handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function() {
+                    window.location.href = '{% url "cart" %}';
+                });
+            }
+        });
+
+        // Form submission - redirect to chatbox
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = '{% url "chatbox" %}';
+        });
+
+        // Mobile nav link active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                }
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

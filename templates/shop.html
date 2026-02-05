@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRES PRESENTS - Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* VIBRANT CYAN-BLUE GLOW */
+        @keyframes electricGlow {
+            0% { box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2); }
+            50% { box-shadow: 0 5px 25px rgba(0, 191, 255, 0.7), 0 0 40px rgba(0, 0, 255, 0.5); }
+            100% { box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2); }
+        }
+
+        /* QUICK SNAPPY WIGGLE */
+        @keyframes wiggleAttention {
+            0%, 94%, 100% { transform: scale(1) rotate(0deg); }
+            95% { transform: scale(1.08) rotate(3deg); }
+            96% { transform: scale(1.08) rotate(-3deg); }
+            97% { transform: scale(1.08) rotate(3deg); }
+            98% { transform: scale(1.08) rotate(-3deg); }
+            99% { transform: scale(1.08) rotate(0deg); }
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                        url("{% static 'images/background-flowers.jpg' %}"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 15px;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 97%;
+            max-width: 1500px;
+            z-index: 1000;
+            background: rgba(103, 133, 182, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 0.3rem 3.5rem;
+            display: flex;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .logo-img-container {
+            width: 50px; height: 50px;
+            background-color: white;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; overflow: hidden; border: 2px solid white;
+        }
+        .logo-img { width: 118%; height: 118%; object-fit: cover; }
+        .logo-text { color: white; font-family: "Times New Roman", serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .nav-menu { display: flex; list-style: none; gap: 0.3rem; align-items: center; }
+       
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+       
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* Shop Section */
+        .shop-section {
+            margin-top: 90px;
+            padding: 40px 20px 80px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 55px;
+            border: 2px solid #00d2ff;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            font-weight: 500;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .search-input:focus {
+            border-color: #00a8cc;
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3), 0 0 20px rgba(0, 0, 255, 0.1);
+            background: white;
+        }
+
+        .search-input:hover {
+            border-color: #00d2ff;
+            box-shadow: 0 2px 8px rgba(0, 191, 255, 0.2);
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 32px;
+            border: 2px solid rgba(0, 210, 255, 0.5);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #00d2ff;
+            position: relative;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 191, 255, 0.15);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2);
+            transform: translateY(-2px) scale(1.05);
+            animation: electricGlow 3s infinite ease-in-out;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 191, 255, 0.3);
+            border-color: #00d2ff;
+            background: rgba(0, 210, 255, 0.1);
+        }
+
+        .filter-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        .products-grid.loaded {
+            opacity: 1;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 25px;
+            padding: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .product-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .product-image-box {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-item:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-name {
+            color: #2c3e50;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .product-rating {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.05rem;
+        }
+
+        .star.half {
+            color: #ccc;
+        }
+
+        .product-price {
+            color: #6b8fc3;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: auto;
+            letter-spacing: 0.5px;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4), 0 0 20px rgba(0, 0, 255, 0.2);
+            animation: electricGlow 3s infinite ease-in-out;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            filter: brightness(1.2);
+            animation: electricGlow 1s infinite ease-in-out;
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+        }
+
+        .page-btn {
+            padding: 10px 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.25);
+            color: #444;
+            position: relative;
+            min-width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2) inset;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .page-ellipsis {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 -2px;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #B2F2BB 0%, #A8E6C1 100%);
+            color: #2d5016;
+            border: 1.5px solid rgba(178, 242, 187, 0.6);
+            box-shadow: 0 0 20px rgba(178, 242, 187, 0.5), 0 0 40px rgba(178, 242, 187, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            transform: scale(1.1);
+            font-weight: 700;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.4);
+            color: #333;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 2px 12px rgba(255, 255, 255, 0.3) inset, 0 4px 12px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .page-btn:active {
+            transform: scale(0.98);
+        }
+
+        .prev-btn, .next-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, #FFD8A8 0%, #FFCB94 100%);
+            color: #5c3d2e;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 0 16px rgba(255, 216, 168, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: auto;
+        }
+
+        .prev-btn:hover, .next-btn:hover {
+            background: linear-gradient(135deg, #FFDD73 0%, #FFC968 100%);
+            box-shadow: 0 0 20px rgba(255, 216, 168, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .prev-btn:active, .next-btn:active {
+            transform: scale(0.98);
+        }
+
+        .prev-btn:disabled, .next-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            background: linear-gradient(135deg, rgba(200, 200, 200, 0.3) 0%, rgba(180, 180, 180, 0.3) 100%);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            color: #888;
+        }
+
+        .prev-btn:disabled:hover, .next-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hide certain page buttons to keep pagination compact */
+        .page-btn.page-number:nth-child(8),
+        .page-btn.page-number:nth-child(9),
+        .page-btn.page-number:nth-child(10),
+        .page-btn.page-number:nth-child(11) {
+            display: none !important;
+        }
+
+        /* Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        @keyframes cart-bounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(0.9); }
+            75% { transform: scale(1.1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .filter-container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .filter-btn {
+                padding: 12px 32px;
+                font-size: 0.95rem;
+            }
+
+            .products-grid {
+                gap: 25px;
+            }
+
+            .product-item {
+                padding: 18px;
+                border-radius: 20px;
+            }
+
+            .product-image-box {
+                margin-bottom: 15px;
+                border-radius: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                margin-bottom: 50px;
+            }
+
+            .search-input {
+                font-size: 0.95rem;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 30px;
+                padding: 12px 15px;
+            }
+
+            .page-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                min-width: 36px;
+                height: 36px;
+            }
+
+            .prev-btn, .next-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                height: 36px;
+            }
+
+            .filter-btn {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+                flex: 1 1 calc(50% - 10px);
+            }
+
+            .filter-container {
+                gap: 12px;
+            }
+
+            .product-item {
+                padding: 16px;
+            }
+
+            .product-name {
+                font-size: 1.1rem;
+            }
+
+            .product-price {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-img-container">
+                    <img src="{% static 'images/logo.png' %}" class="logo-img" alt="Logo">
+                </div>
+                <span class="logo-text">KRES PRESENTS</span>
+            </a>
+           
+            <div class="nav-right">
+
+                <ul class="nav-menu">
+                    <li><a href="{% url 'dashboard' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    <li><a href="{% url 'blooms' %}" class="nav-link">Blooms</a></li>
+                    <li><a href="{% url 'shop' %}" class="nav-link active">Shop</a></li>
+                    <li><a href="{% url 'contact' %}" class="nav-link">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24">
+                    <circle cx="11" cy="11" r="8" fill="none" stroke="#2563eb" stroke-width="2"/>
+                    <path d="M21 21l-4.35-4.35" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search for flowers...">
+            </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="bouquets">Bouquets</button>
+            <button class="filter-btn" data-filter="flowers">Flowers</button>
+            <button class="filter-btn" data-filter="fillers">Fillers</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Page 1 - Bouquets Category -->
+            <div class="product-page" data-page="1" data-category="bouquets">
+                <!-- Product 1 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product1.jpg' %}" alt="Boxed Flowers" class="product-img">
+                    </div>
+                    <h3 class="product-name">Boxed Flowers</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,500</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product2.jpg' %}" alt="Mixed Bouquet" class="product-img">
+                    </div>
+                    <h3 class="product-name">Mixed Bouquet</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,800</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product3.jpg' %}" alt="Carnation Bouquet" class="product-img">
+                    </div>
+                    <h3 class="product-name">Carnation Bouquet</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,700</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product4.jpg' %}" alt="Red Roses" class="product-img">
+                    </div>
+                    <h3 class="product-name">Red Roses</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 700</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product5.jpg' %}" alt="Pink Rose Bouquet" class="product-img">
+                    </div>
+                    <h3 class="product-name">Pink Rose Bouquet</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,600</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product6.jpg' %}" alt="Yellow Sunflower" class="product-img">
+                    </div>
+                    <h3 class="product-name">Yellow Sunflower</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,200</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product7.jpg' %}" alt="White Lily" class="product-img">
+                    </div>
+                    <h3 class="product-name">White Lily</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 950</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product8.jpg' %}" alt="Rainbow Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Rainbow Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 2,000</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Page 2 - Bouquets Category -->
+            <div class="product-page" data-page="2" data-category="bouquets" style="display: none;">
+                <!-- Product 9 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product9.jpg' %}" alt="Gerbera Bouquet" class="product-img">
+                    </div>
+                    <h3 class="product-name">Gerbera Bouquet</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 800</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product10.jpg' %}" alt="Roses & Sunflowers" class="product-img">
+                    </div>
+                    <h3 class="product-name">Roses & Sunflowers</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,900</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product11.jpg' %}" alt="Lily Blooms" class="product-img">
+                    </div>
+                    <h3 class="product-name">Lily Blooms</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,100</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product12.jpg' %}" alt="Tulips & Lilies" class="product-img">
+                    </div>
+                    <h3 class="product-name">Tulips & Lilies</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,500</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 13 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product13.jpg' %}" alt="Peach Roses" class="product-img">
+                    </div>
+                    <h3 class="product-name">Peach Roses</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,300</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product14.jpg' %}" alt="Orchid Delight" class="product-img">
+                    </div>
+                    <h3 class="product-name">Orchid Delight</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 2,100</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 15 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product15.jpg' %}" alt="Garden Paradise" class="product-img">
+                    </div>
+                    <h3 class="product-name">Garden Paradise</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 2,200</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 16 -->
+                <div class="product-item" data-category="bouquets">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/product16.jpg' %}" alt="Lavender Dreams" class="product-img">
+                    </div>
+                    <h3 class="product-name">Lavender Dreams</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 1,400</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Page 21 - Flowers Category -->
+            <div class="product-page" data-page="21" data-category="flowers" style="display: none;">
+                <!-- Product 17 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower1.jpg' %}" alt="Single Rose" class="product-img">
+                    </div>
+                    <h3 class="product-name">Single Rose</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 150</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 18 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower2.jpg' %}" alt="Sunflower Bundle" class="product-img">
+                    </div>
+                    <h3 class="product-name">Sunflower Bundle</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 600</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 19 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower3.jpg' %}" alt="Tulip Collection" class="product-img">
+                    </div>
+                    <h3 class="product-name">Tulip Collection</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 500</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 20 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower4.jpg' %}" alt="Daisy Bunch" class="product-img">
+                    </div>
+                    <h3 class="product-name">Daisy Bunch</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 400</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 21 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower5.jpg' %}" alt="Violet Stems" class="product-img">
+                    </div>
+                    <h3 class="product-name">Violet Stems</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 550</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 22 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower6.jpg' %}" alt="Poppy Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Poppy Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 650</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 23 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower7.jpg' %}" alt="Hibiscus Blooms" class="product-img">
+                    </div>
+                    <h3 class="product-name">Hibiscus Blooms</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 580</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 24 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower8.jpg' %}" alt="Cosmos Flowers" class="product-img">
+                    </div>
+                    <h3 class="product-name">Cosmos Flowers</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 520</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+            <!-- Page 22 - Flowers Category (Page 2) -->
+            <div class="product-page" data-page="22" data-category="flowers" style="display: none;">
+                <!-- Product 30 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower9.jpg' %}" alt="Orchid Collection" class="product-img">
+                    </div>
+                    <h3 class="product-name">Orchid Collection</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 700</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 31 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower10.jpg' %}" alt="Peony Blooms" class="product-img">
+                    </div>
+                    <h3 class="product-name">Peony Blooms</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 680</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 32 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower11.jpg' %}" alt="Lavender Stems" class="product-img">
+                    </div>
+                    <h3 class="product-name">Lavender Stems</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 420</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 33 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower12.jpg' %}" alt="Freesia Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Freesia Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 480</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 34 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower13.jpg' %}" alt="Carnation Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Carnation Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 440</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 35 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower14.jpg' %}" alt="Ranunculus Bunch" class="product-img">
+                    </div>
+                    <h3 class="product-name">Ranunculus Bunch</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 560</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 36 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower15.jpg' %}" alt="Anemone Flowers" class="product-img">
+                    </div>
+                    <h3 class="product-name">Anemone Flowers</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 510</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 37 -->
+                <div class="product-item" data-category="flowers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/flower16.jpg' %}" alt="Lisianthus Collection" class="product-img">
+                    </div>
+                    <h3 class="product-name">Lisianthus Collection</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 640</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Page 23 - Fillers Category -->
+            <div class="product-page" data-page="23" data-category="fillers" style="display: none;">
+                <!-- Product 13 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler1.jpg' %}" alt="Baby's Breath" class="product-img">
+                    </div>
+                    <h3 class="product-name">Baby's Breath</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 200</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler2.jpg' %}" alt="Eucalyptus Leaves" class="product-img">
+                    </div>
+                    <h3 class="product-name">Eucalyptus Leaves</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 300</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 15 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler3.jpg' %}" alt="Green Leaves Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Green Leaves Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 250</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 25 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler4.jpg' %}" alt="Ruscus Bundle" class="product-img">
+                    </div>
+                    <h3 class="product-name">Ruscus Bundle</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 280</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 26 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler5.jpg' %}" alt="Leather Leaf Fern" class="product-img">
+                    </div>
+                    <h3 class="product-name">Leather Leaf Fern</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 320</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 27 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler6.jpg' %}" alt="Asparagus Fern" class="product-img">
+                    </div>
+                    <h3 class="product-name">Asparagus Fern</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 350</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 28 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler7.jpg' %}" alt="Waxflower Spray" class="product-img">
+                    </div>
+                    <h3 class="product-name">Waxflower Spray</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 400</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 29 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler8.jpg' %}" alt="Salal Leaves" class="product-img">
+                    </div>
+                    <h3 class="product-name">Salal Leaves</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 380</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+
+            <!-- Page 24 - Fillers Category (Page 2) -->
+            <div class="product-page" data-page="24" data-category="fillers" style="display: none;">
+                <!-- Product 38 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler9.jpg' %}" alt="Limonium Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Limonium Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 330</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 39 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler10.jpg' %}" alt="Misty Blue" class="product-img">
+                    </div>
+                    <h3 class="product-name">Misty Blue</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 360</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 40 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler11.jpg' %}" alt="Plumosa Fern" class="product-img">
+                    </div>
+                    <h3 class="product-name">Plumosa Fern</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 340</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 41 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler12.jpg' %}" alt="Bear Grass Bundle" class="product-img">
+                    </div>
+                    <h3 class="product-name">Bear Grass Bundle</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 310</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 42 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler13.jpg' %}" alt="Leather Fern Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Leather Fern Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 375</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 43 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler14.jpg' %}" alt="Seeded Eucalyptus" class="product-img">
+                    </div>
+                    <h3 class="product-name">Seeded Eucalyptus</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 395</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 44 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler15.jpg' %}" alt="Italian Ruscus" class="product-img">
+                    </div>
+                    <h3 class="product-name">Italian Ruscus</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star half">★</span>
+                    </div>
+                    <p class="product-price">₱ 415</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+
+                <!-- Product 45 -->
+                <div class="product-item" data-category="fillers">
+                    <div class="product-image-box">
+                        <img src="{% static 'images/filler16.jpg' %}" alt="Salal Green Mix" class="product-img">
+                    </div>
+                    <h3 class="product-name">Salal Green Mix</h3>
+                    <div class="product-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="product-price">₱ 405</p>
+                    <button class="add-to-cart-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn prev-btn">Previous</button>
+            <button class="page-btn page-number active">1</button>
+            <button class="page-btn page-number">2</button>
+            <button class="page-btn page-number">3</button>
+            <button class="page-btn page-number">4</button>
+            <span class="page-ellipsis">...</span>
+            <button class="page-btn page-number">10</button>
+            <button class="page-btn next-btn">Next</button>
+        </div>
+    </section>
+
+    <!-- Chat Button -->
+    <div class="chat-button">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+        </svg>
+        <span class="notification-badge">1</span>
+    </div>
+
+    <script>
+        // Navigation interactions
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                }
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Cart icon animation
+        const cartIcon = document.querySelector('.cart-icon');
+        cartIcon.addEventListener('click', function() {
+            this.style.animation = 'cart-bounce 0.5s ease';
+            setTimeout(() => this.style.animation = '', 500);
+            console.log('Cart clicked!');
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        const productItems = document.querySelectorAll('.product-item');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            productItems.forEach(item => {
+                const productName = item.querySelector('.product-name').textContent.toLowerCase();
+                
+                if (productName.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Filter functionality with category-aware pagination
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const pageButtons = document.querySelectorAll('.page-number');
+        const prevButton = document.querySelector('.prev-btn');
+        const nextButton = document.querySelector('.next-btn');
+        
+        let currentFilter = 'bouquets';
+        let currentPage = 1;
+
+        // Category to page range mapping
+        const categoryPageRanges = {
+            'bouquets': { start: 1, end: 20 },
+            'flowers': { start: 21, end: 22 },
+            'fillers': { start: 23, end: 24 }
+        };
+
+        function getPageRangeForCategory(category) {
+            return categoryPageRanges[category] || { start: 1, end: 1 };
+        }
+
+        function updatePaginationDisplay() {
+            const range = getPageRangeForCategory(currentFilter);
+            const totalPages = range.end - range.start + 1;
+            
+            // Update page button visibility and state
+            pageButtons.forEach((btn, index) => {
+                const pageNum = index + 1;
+                
+                if (pageNum >= range.start && pageNum <= range.end) {
+                    btn.style.display = 'inline-block';
+                    btn.disabled = false;
+                    
+                    // Calculate local page number for this category
+                    const localPageNum = pageNum - range.start + 1;
+                    btn.textContent = localPageNum;
+                    
+                    if (localPageNum === currentPage) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+            
+            // Update Previous/Next buttons
+            updatePrevNextButtons();
+        }
+
+        function updatePrevNextButtons() {
+            const range = getPageRangeForCategory(currentFilter);
+            const totalPages = range.end - range.start + 1;
+            
+            // Disable Previous button on first page
+            if (currentPage === 1) {
+                prevButton.disabled = true;
+                prevButton.style.opacity = '0.5';
+                prevButton.style.cursor = 'not-allowed';
+            } else {
+                prevButton.disabled = false;
+                prevButton.style.opacity = '1';
+                prevButton.style.cursor = 'pointer';
+            }
+            
+            // Disable Next button on last page
+            if (currentPage === totalPages) {
+                nextButton.disabled = true;
+                nextButton.style.opacity = '0.5';
+                nextButton.style.cursor = 'not-allowed';
+            } else {
+                nextButton.disabled = false;
+                nextButton.style.opacity = '1';
+                nextButton.style.cursor = 'pointer';
+            }
+        }
+
+        function updateProductDisplay() {
+            const productsGrid = document.getElementById('productsGrid');
+            const allPages = productsGrid.querySelectorAll('.product-page');
+            const range = getPageRangeForCategory(currentFilter);
+            const globalPageNum = range.start + currentPage - 1;
+            
+            allPages.forEach(page => {
+                const pageNum = parseInt(page.getAttribute('data-page'));
+                const pageCategory = page.getAttribute('data-category');
+                
+                if (pageNum === globalPageNum && pageCategory === currentFilter) {
+                    page.style.display = 'grid';
+                    page.style.gridTemplateColumns = 'repeat(4, 1fr)';
+                    page.style.gap = '30px';
+                } else {
+                    page.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                currentFilter = this.getAttribute('data-filter');
+                currentPage = 1;
+                updatePaginationDisplay();
+                updateProductDisplay();
+            });
+        });
+
+        pageButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const range = getPageRangeForCategory(currentFilter);
+                currentPage = parseInt(this.textContent);
+                updatePaginationDisplay();
+                updateProductDisplay();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        prevButton.addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePaginationDisplay();
+                updateProductDisplay();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        nextButton.addEventListener('click', function() {
+            const range = getPageRangeForCategory(currentFilter);
+            const totalPages = range.end - range.start + 1;
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePaginationDisplay();
+                updateProductDisplay();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Initialize pagination display
+        updatePaginationDisplay();
+
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const productItem = this.closest('.product-item');
+                const productName = productItem.querySelector('.product-name').textContent;
+                const productPrice = productItem.querySelector('.product-price').textContent;
+                
+                console.log(`Added to cart: ${productName} - ${productPrice}`);
+                
+                // Visual feedback on button click
+                const originalText = this.textContent;
+                const originalBackground = this.style.background;
+                
+                this.textContent = '✓ Added!';
+                this.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                this.style.border = '2px solid #059669';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = originalBackground;
+                    this.style.border = '2px solid #1e40af';
+                    this.disabled = false;
+                }, 2000);
+                
+                cartIcon.style.animation = 'cart-bounce 0.5s ease';
+                setTimeout(() => cartIcon.style.animation = '', 500);
+            });
+        });
+
+        // Chat button functionality
+        const chatButton = document.querySelector('.chat-button');
+
+        chatButton.addEventListener('click', function() {
+            console.log('Chat opened');
+            this.style.animation = 'pulse 0.5s ease';
+            setTimeout(() => this.style.animation = '', 500);
+            alert('Chat feature coming soon!');
+        });
+
+        // Product items fade-in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const productObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        window.addEventListener('load', () => {
+            productItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                item.style.transition = `all 0.6s ease ${index * 0.05}s`;
+                productObserver.observe(item);
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function() {
+                    window.location.href = '{% url "cart" %}';
+                });
+            }
+        });
+
+        // FOUC Prevention: Show product grid after all styles and images are loaded
+        function showProductGrid() {
+            const productsGrid = document.querySelector('.products-grid');
+            if (productsGrid) {
+                productsGrid.classList.add('loaded');
+            }
+        }
+
+        // Use window.load to ensure all images and styles are fully loaded
+        if (document.readyState === 'complete') {
+            // If page is already loaded (cached)
+            showProductGrid();
+        } else {
+            window.addEventListener('load', showProductGrid);
+        }
+
+        console.log('Shop page loaded successfully!');
+    </script>
+</body>
+</html>

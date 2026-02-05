@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRES PRESENTS - Chat with Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/chatbox-style.css' %}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'dashboard' %}" class="logo">
+                <div class="logo-img-container">
+                    <img src="{% static 'images/logo.png' %}" class="logo-img" alt="Logo">
+                </div>
+                <span class="logo-text">KRES PRESENTS</span>
+            </a>
+           
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="{% url 'dashboard' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    <li><a href="{% url 'blooms' %}" class="nav-link">Blooms</a></li>
+                    <li><a href="{% url 'shop' %}" class="nav-link">Shop</a></li>
+                    <li><a href="{% url 'contact' %}" class="nav-link">Contact Us</a></li>
+                </ul>
+                <div class="cart-icon" id="cartIcon"><i class="fas fa-shopping-cart"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Section -->
+    <section class="chat-section">
+        <div class="chat-main">
+            <!-- Left: Chat Messages -->
+            <div class="chat-conversation">
+                <div class="chat-header">
+                    <div class="header-left">
+                        <div class="header-avatar">
+                            <img src="{% static 'images/logo.png' %}" alt="KRES">
+                        </div>
+                        <div class="header-info">
+                            <h2>KRES PRESENTS</h2>
+                            <p><span class="online-dot"></span> Online - Typically replies instants</p>
+                        </div>
+                    </div>
+                    <button class="close-btn" id="closeBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <p>Welcome to KRES! Ask us anything about flowers, orders, and delivery</p>
+                    </div>
+                </div>
+
+                <div class="message-input-area">
+                    <div class="input-wrapper">
+                        <button class="emoji-btn" id="emojiBtn">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            class="message-input" 
+                            placeholder="Type your message here..."
+                            autocomplete="off"
+                        >
+                        <button class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Chat Information Sidebar -->
+            <div class="chat-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Chat Information</h3>
+                    <div class="info-box">
+                        <span class="status-indicator"></span>
+                        <div class="info-content">
+                            <p class="info-label">24/7 Support</p>
+                            <p class="info-text">We're here to help anytime!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4 class="section-title">Most Asked Questions</h4>
+                    <div class="faq-buttons">
+                        <button class="faq-btn" onclick="sendQuickReply('Do you accept advance orders?')">
+                            Do you accept advance orders?
+                        </button>
+                        <button class="faq-btn" onclick="sendQuickReply('How much is delivery?')">
+                            How much is delivery?
+                        </button>
+                        <button class="faq-btn" onclick="sendQuickReply('Can I customize my bouquet?')">
+                            Can I customize my bouquet?
+                        </button>
+                        <button class="faq-btn" onclick="sendQuickReply('Do you accept walk-ins?')">
+                            Do you accept walk-ins?
+                        </button>
+                        <button class="faq-btn" onclick="sendQuickReply('What flowers are in stock?')">
+                            What flowers are in stock?
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4 class="section-title">Need A Rush Order</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+639970682324">+63 997 068 2324</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:krespresents@gmail.com">@krespresents&coffee.gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{% static 'js/chatbox-script.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.getElementById('cartIcon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function() {
+                    window.location.href = '{% url "cart" %}';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
